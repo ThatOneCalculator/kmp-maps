@@ -73,14 +73,14 @@ public actual fun Map(
 
     LaunchedEffect(mapView, cameraPosition, properties, uiSettings, markers, circles, polygons, polylines) {
         mapView.getMapAsync { map ->
-            map.setStyle(Style.Builder().fromUri(MapConfiguration.mapTilerStyleUrl)) {
+            map.setStyle(Style.Builder().fromUri(MapConfiguration.openFreeMapStyleUrl)) {
                 cameraPosition?.let { map.cameraPosition = it.toMapLibreCameraPosition() }
                 map.uiSettings.isCompassEnabled = uiSettings.compassEnabled
                 map.uiSettings.isZoomGesturesEnabled = uiSettings.zoomEnabled
                 map.uiSettings.isScrollGesturesEnabled = uiSettings.scrollEnabled
                 map.uiSettings.isRotateGesturesEnabled = uiSettings.rotateEnabled
                 map.uiSettings.isTiltGesturesEnabled = uiSettings.togglePitchEnabled
-                map.addMapTilerContent(markers, circles, polygons, polylines, onMarkerClick)
+                map.addOpenFreeMapContent(markers, circles, polygons, polylines, onMarkerClick)
                 map.addOnMapClickListener { latLng ->
                     onMapClick?.invoke(Coordinates(latLng.latitude, latLng.longitude))
                     onMapClick != null
@@ -115,7 +115,7 @@ public actual fun Map(
     }
 }
 
-private fun MapLibreMap.addMapTilerContent(
+private fun MapLibreMap.addOpenFreeMapContent(
     markers: List<Marker>,
     circles: List<Circle>,
     polygons: List<Polygon>,
