@@ -13,7 +13,7 @@ plugins {
 kotlin {
     explicitApi()
     jvmToolchain(17)
-    androidLibrary {
+    android {
         namespace = "com.swmansion.kmpmaps.core"
         compileSdk = libs.versions.android.compileSdk.get().toInt()
         minSdk = libs.versions.android.minSdk.get().toInt()
